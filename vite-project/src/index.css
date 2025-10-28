@@ -1,0 +1,109 @@
+:root {
+  /* Theme variables (ajustables) */
+  --bg: #0b1020;
+  --bg-2: #0f1724;
+  --surface: rgba(255,255,255,0.02);
+  --card: rgba(255,255,255,0.03);
+  --text: #e6eef8;
+  --muted: #98a2b3;
+  --primary: #6c7cff;
+  --primary-strong: #4e5ef7;
+  --success: #38d39f;
+  --danger: #ff6b6b;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  line-height: 1.45;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: var(--text);
+  background-color: var(--bg);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--primary-strong);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(1000px 400px at 10% 10%, rgba(108,124,255,0.08), transparent), linear-gradient(180deg, var(--bg), var(--bg-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* App container helper */
+#root {
+  width: 100%;
+  max-width: 1000px;
+  margin: 2rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+  line-height: 1.05;
+}
+
+button {
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(108,124,255,0.9);
+  box-shadow: 0 6px 18px rgba(76,86,240,0.08);
+}
+button:active { transform: translateY(0); }
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 6px rgba(108,124,255,0.08);
+}
+
+/* Primary variant */
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-strong));
+  border: none;
+  color: white;
+}
+
+/* Small helpers */
+.muted { color: var(--muted); }
+
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fb;
+    --bg-2: #eef3fb;
+    --text: #0b1220;
+    --muted: #6b7280;
+  }
+}
+
+@media (max-width: 760px) {
+  #root { margin: 1rem; padding: 1rem; }
+  h1 { font-size: 1.6rem; }
+}
